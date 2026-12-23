@@ -93,9 +93,9 @@ def main():
         return
     tp = two_point_min(W, q)
     surv = W[tp >= T]
+    hist = dict(zip(*(x.tolist() for x in np.unique(tp, return_counts=True))))
     print(f"  two-point filter: {len(surv)} survivors (min two-point weight >= {T}); "
-          f"histogram of two-point minima: "
-          f"{dict(zip(*(x.tolist() for x in np.unique(tp, return_counts=True))))} [{time.time()-t0:.0f}s]", flush=True)
+          f"histogram of two-point minima: {hist} [{time.time()-t0:.0f}s]", flush=True)
     hits, unresolved = [], []
     for idx, Wb in enumerate(surv, 1):
         flat = tuple(int(x) for x in Wb.reshape(-1))

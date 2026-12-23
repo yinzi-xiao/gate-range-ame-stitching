@@ -1,27 +1,27 @@
 """Check of Corollary 1 (free-distance constancy): min wt_s(V_S) of a fixed band does
 not depend on n once n is large, in the tail-biting convolutional-code picture.
 
-STATEMENT (Corollary 1; the threshold below is slightly larger than the paper's).
-Let q be prime and Gamma a symmetric, zero-diagonal,
-period-p, bandwidth-R band over F_q (the same band on the ring Z_n for every
-n = pN and on the bi-infinite line Z).  Define the MOTHER free distance
+Statement (Corollary 1; the threshold below is slightly larger than the paper's).
+Let q be prime and Gamma a symmetric, zero-diagonal, period-p, bandwidth-R band over F_q:
+the same band on the ring Z_n for every n = pN and on the infinite line Z.  Define the
+free distance on the line (called the "mother" free distance below)
 
     d_free := min { wt_s([a | a Gamma_inf]) : 0 != a in F_q^(Z), finite support }
 
-over the NON-wrapping line code V_inf.  Then 1 <= d_free <= 1 + 2R, and with
+over the line code V_inf.  Then 1 <= d_free <= 1 + 2R, and with
 
     n_0 := max( L + 2R + 1,  2R * d_free )      (L = span of a d_free-realizing word)
 
 the ring code obeys   min_{0!=a} wt_s(V_S(n)) = d_free   for every n = pN >= n_0,
-while small n < n_0 can be wrap-depressed (min wt_s <= d_free).
+while for small n < n_0 words that wrap around the ring can be lighter.
 
-PROOF SKELETON (each step checked below):
+Proof outline (each step is checked below):
   * upper bound  min wt_s(V_S(n)) <= d_free  (n > L): embed a d_free-realizing
     mother word into the ring once n exceeds its span -> no wrap -> same wt_s.
   * lower bound  min wt_s(V_S(n)) >= d_free  (n >= 2R*d_free): take any 0 != a
     on Z_n and split on its maximum empty run (gap) G of supp(a):
       Case A  (G >= 2R): cut the ring inside that window; no band edge of length
-        <= R crosses the cut, so [a | a Gamma_n] equals a finite LINE word
+        <= R crosses the cut, so [a | a Gamma_n] equals a finite line word
         [a | a Gamma_inf] -> wt_s >= d_free.            (verified: cut-invariance)
       Case B  (G <= 2R-1): supp(a) meets every length-2R window, so
         |supp(a)| >= n / (2R) >= d_free once n >= 2R*d_free.   (combinatorial)
@@ -29,19 +29,17 @@ PROOF SKELETON (each step checked below):
 
 The gap argument of App. B is the sharp instance of Case A for the brickwall band
 (gap >= 2R = 4); verify_brickwall_graph_part.py covers the small cases n = 9, 12.
-The n_0 here is an elementary (loose) explicit
-bound; the sharp canonical threshold is n >= 9.
+The n_0 here is an elementary, loose bound; for the brickwall band n >= 9 is enough.
 
-STANDARD CONTEXT (this is a known phenomenon, not new coding theory):
+Related work:
   * tail-biting convolutional codes & free distance: Lin-Costello 2004;
   * symplectic / quantum convolutional + tail-biting: Forney-Grassl-Guha 2007
-    (IEEE TIT 53(3) 865-880; arXiv quant-ph/0511016) -- matches our wt_s;
-  * the sharp threshold tool (tailbiting length s.t. d_min = d_free) is the
-    active / active-tailbiting-segment distance: Host-Johannesson-Zigangirov-
-    Zyablov 1999 (IEEE TIT 45(2) 658-669).
+    (IEEE TIT 53(3) 865-880; arXiv quant-ph/0511016);
+  * sharp thresholds for d_min = d_free, active distances: Host-Johannesson-
+    Zigangirov-Zyablov 1999 (IEEE TIT 45(2) 658-669).
 
-Families: canonical brickwall (p=3, R=2, d_free=4) and the first band of Table I,
-(1,1,1,2) (p=2, R=2, d_free=5).
+Bands: four-layer brickwall, called "canonical" below (p=3, R=2, d_free=4), and the
+first band of Table I, (1,1,1,2) (p=2, R=2, d_free=5).
 
 Run:  python verify_free_distance_constancy.py
 """
@@ -235,10 +233,8 @@ def check_case_A(family):
     print("=" * 76)
     # a fixed d_free-realizing mother word, support near origin (small span),
     # has a large empty window for big n; its wt_s must be constant in n.
-    d_free = mother_free_distance(family)
-    # pick the witness the sparse search would hit: single vertex for witness band
-    # (wt_s=1+2R), clustered pair for canonical (wt_s=d_free). Use a generic light
-    # word and confirm wt_s constant across n once the gap is >= 2R.
+    # Take a lightest word: a neighbouring pair for the brickwall band, a single vertex
+    # for the Table I band (wt_s = 1+2R).
     if p == 3:                      # canonical: clustered motif a = e_1 + e_2
         supp = [(1, 1), (2, 1)]
     else:                           # witness: single vertex (wt_s = 1+2R = d_free)

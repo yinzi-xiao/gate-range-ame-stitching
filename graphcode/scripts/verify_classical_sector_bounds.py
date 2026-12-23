@@ -10,13 +10,15 @@ We verify the two bounds of Proposition 2:
 
   (UPPER)  d_class <= d_min(C)                         [pure-Z witness, a=0]
   (LOWER)  d_class >= ceil( d_min(C) / (2R+1) )        [bandwidth budget]
-  =>  decidable NECESSARY  condition for "no undercut" (d_class >= m+1): d_min(C) >= m+1
-      decidable SUFFICIENT condition: d_min(C) >= (2R+1)*m + 1
 
-and the worked example (canonical 011 family sits in the GAP -- necessary holds,
-sufficient fails -- yet d_class = m+1 exactly, resolved only by exact computation),
-plus an explicit UNDERCUT demo (a light classical code with d_min(C) < m+1 drives
-d_class below m+1 via the pure-Z witness, confirming the necessary condition).
+We say that the classical sector "undercuts" the graph sector if d_class < m+1.  By the
+two bounds, d_min(C) >= m+1 is necessary and d_min(C) >= (2R+1)*m + 1 is sufficient to
+avoid this.  Three examples on the four-layer brickwall graph ("canonical" below):
+
+  [A] the code (011)^N of the paper at small n: between the two conditions, and
+      d_class = m+1 by exact computation;
+  [B] a light code with d_min(C) < m+1: undercuts, as the necessary condition says;
+  [C] the all-ones code: the sufficient condition applies once n is large enough.
 
 Run: python verify_classical_sector_bounds.py
 """

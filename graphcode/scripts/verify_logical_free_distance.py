@@ -13,7 +13,7 @@ and on the ring Z_n (n = pN, c_N = mu^{(+)N}, C_N = span c_N)
     d_cl(n)  = min_{a, s in {1,2}} wt_s([a | a Gamma_n + s c_N])
     d(n)     = min(d_gr, d_cl)                (CWS distance, Proposition 1)
 
-Claim: d_gr(n) = d_free^log for all n >= n0' = max(ell, 2R d_free^log, 2R+1),
+Claim: d_gr(n) = d_free^log for all n >= n_0 = max(ell, 2R d_free^log, 2R+1),
 where ell = length of the symplectic-support interval of a minimising line word;
 and d(n) = d_free^log for all large N.  Everything is solved exactly by small ILPs
 (needs gurobipy).
@@ -148,7 +148,7 @@ def run_case(label, b, p, R, mu, n_list):
     dlog, ell, e1 = line_min_weight(b, p, R, mu, L, logical=True)
     assert not (e0 or e1), "enlarge L"
     n0 = max(ell, 2 * R * dlog, 2 * R + 1)
-    print(f"  line: d_free={dfree}  d_free^log={dlog}  ell={ell}  predicted n0'={n0}  "
+    print(f"  line: d_free={dfree}  d_free^log={dlog}  ell={ell}  predicted n_0={n0}  "
           f"({'degenerate' if dfree < dlog else 'non-degenerate'})")
     ok = True
     onset = None
@@ -166,7 +166,7 @@ def run_case(label, b, p, R, mu, n_list):
         if onset is None and dg == dlog:
             onset = n
         print(f"  n={n:3d}  state_min={st}  d_gr={dg}  d_cl={dc}  d={d}   {flag}")
-    print(f"  d_gr(n) == d_free^log for all listed n >= n0'={n0}: {ok}   (first n with equality: {onset})")
+    print(f"  d_gr(n) == d_free^log for all listed n >= n_0={n0}: {ok}   (first n with equality: {onset})")
     return ok
 
 

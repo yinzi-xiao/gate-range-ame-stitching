@@ -253,7 +253,7 @@ def test_pure_x_motif_weight_matches_sector_minimum():
 def test_min_symplectic_weight_matches_pauli_weight_convention():
     """The vectorized symplectic weight agrees with graph_tools.pauli_weight."""
     import sympy as sp
-    from graph_tools import pauli_weight  
+    from graph_tools import pauli_weight
 
     rows = [
         [1, 0, 2, 0, 0, 1],   # X1 Z1^2 ... Z3  -> support {1,3}

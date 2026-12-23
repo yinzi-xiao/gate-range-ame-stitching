@@ -492,6 +492,7 @@ def sector_min_weights(gamma, classical_code, modulus: int = 3) -> Dict[str, obj
 
     # pure-X exists iff some nonzero codeword is in row space of Gamma
     R_g, _ = _rref_mod(Gamma, modulus)
+
     def _in_rowspace(b):
         R_aug, _ = _rref_mod(np.vstack([Gamma, b.reshape(1, -1)]), modulus)
         return R_aug.shape[0] == R_g.shape[0]

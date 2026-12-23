@@ -57,6 +57,7 @@ def main() -> bool:
     print(f"2. F on qutrits 3,4 -> Gamma_AME (fid {fF:.4f}); F^-1 -> -Gamma_AME (fid {fFinv:.4f}) :", c2)
 
     Gm = np.array(G)
+
     def ws(a):
         z = (a @ Gm) % 3
         return int(np.count_nonzero((a != 0) | (z != 0)))

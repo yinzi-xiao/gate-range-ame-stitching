@@ -4,7 +4,7 @@ The claim being verified:
 
     A depth-L brickwall of CZ-type (diagonal) gates whose pairs all sit at cyclic
     distance <= r produces a graph-state adjacency Gamma whose cyclic bandwidth is
-    <= r, INDEPENDENT of the depth L (and of the layer ordering), and Gamma is
+    <= r, independent of the depth L (and of the layer ordering), and Gamma is
     period-p whenever the gate pattern is period-p and p | n.
 
 This is strictly stronger than the light-cone bound R = O(L r) that holds for
@@ -16,8 +16,6 @@ Run: ``python verify_depth_independence.py``  (numpy only)
 """
 
 from __future__ import annotations
-
-import itertools
 
 import numpy as np
 

@@ -5,8 +5,8 @@ Goal: the 3-uniformity bound of the four-layer brickwall ("canonical") family
     min_{0 != a} wt_s([a | a Gamma]) >= 4   (n = 3m, m >= 3),
 
 App. B proves it with a gap argument plus two cases, (a) and (b), at n = 9, 12.
-This script confirms every claim that argument uses, and cross-checks against the exact
-m_uniformity / sparse_distance_certificate in the library.
+This script confirms every claim that argument uses, and cross-checks against
+sparse_distance_certificate in the library.
 
 Local rule (bandwidth 2):
 
@@ -16,13 +16,13 @@ Local rule (bandwidth 2):
 
 with band coefficients b_{±1}(r), b_{±2}(r) depending only on r = i mod 3.
 
-The lemma's logic, all verified below:
+Steps of the argument, all verified below (S = supp a):
 
   (0) Weight table: b_{±1}, b_{±2} are all nonzero and residue-3-periodic.
 
   (1) Gap confinement.  wt_s <= 3 forces h := wt(a) <= 3.
         h=1 -> wt_s = 5 (4-regular).
-        h=2 and "h=3 with a gap >= 4" -> covered by the gap argument
+        h=2, or h=3 with a gap >= 4 -> covered by the gap argument
             (max gap >= 4 yields two nonzero sites outside supp a).
       The only exceptions are h=3 with max gap <= 3.  Pigeonhole confines these to
       n - 3 <= 9, i.e. n in {9, 12}.  Confirmed by enumeration n=9..21.
@@ -30,7 +30,7 @@ The lemma's logic, all verified below:
   (2) Single-point isolation lemma (a).  If some support point r has
       right-gap >= 3 and left-gap >= 1 then (a Gamma)_{r+1} = a_r b_{+1}(r) != 0
       sits at r+1 notin S, so wt_s >= 4.  Verified to cover every exceptional h=3
-      support EXCEPT the block-aligned (2,2,2) orbits {s, s+3, s+6} at n=9.
+      support except the block-aligned (2,2,2) orbits {s, s+3, s+6} at n=9.
 
   (3) Block-aligned (2,2,2) lemma (b).  For S = {s, s+3, s+6} (s=0,1,2 at n=9),
       supp(a Gamma) subseteq S forces all three "pairwise sums" of (alpha,beta,
@@ -52,7 +52,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cws_muniformity import (  # noqa: E402
     canonical_graph_adjacency,
     band_coefficients,
-    m_uniformity,
     sparse_distance_certificate,
 )
 
@@ -137,7 +136,7 @@ def check_band_table():
         print(f"  n={n:2d}: coeffs match ref={same}, "
               f"structure(sym/diag0/4reg/bw2/period3/allnonzero)={struct}")
     print(f"  weight table vs reference + band structure : {PASS if ok else FAIL}")
-    print(f"  -> b_+1 = (2,1,1), b_+2 = (1,2,2)  all nonzero")
+    print("  -> b_+1 = (2,1,1), b_+2 = (1,2,2)  all nonzero")
     return ok
 
 

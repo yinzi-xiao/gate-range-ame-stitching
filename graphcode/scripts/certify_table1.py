@@ -1,8 +1,8 @@
 """Certify the free distances behind Table I (App. E, Fixed-field numerical evidence).
 
-Table I reports m = d_free - 1 (Corollary 1) for explicit bands. Ring computations
-at n = 20..24 lie below the threshold of Corollary 1, so they do not certify the
-eventual value. This script computes d_free on the LINE, exactly, by two methods:
+Table I reports m = d_free - 1 (Corollary 1) for explicit bands. A small ring can have
+a lower minimum weight than the line, so this script computes d_free on the line itself,
+exactly, by two methods:
 
   trellis  exact shortest path over the band's finite-state description
            (state = last 2R inputs and the phase), feasible for q^(2R) up to ~1e7;
@@ -14,8 +14,8 @@ eventual value. This script computes d_free on the LINE, exactly, by two methods
            counts as certified only if Gurobi proves the bound (status OPTIMAL and
            ceil(ObjBound) == ObjVal).
 
-Band convention (as in probe_qudit_mmax.period_p_circulant): flat has p*R
-entries, reshaped to (p, R); Gamma_{i,i+k} = flat[i mod p][k-1], k = 1..R.
+Band convention: flat has p*R entries, reshaped to (p, R);
+Gamma_{i,i+k} = flat[i mod p][k-1], k = 1..R.
 
 Needs gurobipy. The models of Table I stay below the size limit of the licence that
 ships with the pip package.
