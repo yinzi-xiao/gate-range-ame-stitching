@@ -1,0 +1,5 @@
+numpy>=1.24
+sympy>=1.12
+pytest>=7.4
+# Optional, for the scripts marked "Gurobi" in README.md:
+# gurobipy>=11.0
